@@ -11,12 +11,13 @@ int main() {
 		return 1;
 	}
 
-	if (!client.connectToServer()) {
+	if (!client.connectToServer("127.0.0.1", 8080)) {
 		return 1;
 	}
 
 	client.sendData("Hello Server");
-	client.receiveData();
+	std::string response = client.receiveData();
+	std::cout << response << "\n";
 
 	system("pause");
 

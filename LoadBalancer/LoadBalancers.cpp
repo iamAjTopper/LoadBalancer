@@ -14,3 +14,13 @@ void LoadBalancer::listBackend()const {
 
 	std::cout << "\nTotal: " << backends.size() << "\n";
 }
+
+Server LoadBalancer::getNextBackend()
+{
+	Server selected = backends.at(currentIndex);
+
+	currentIndex =
+		(currentIndex + 1) % backends.size();
+
+	return selected;
+}

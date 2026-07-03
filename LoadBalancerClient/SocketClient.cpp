@@ -23,13 +23,13 @@ bool SocketClient::createSocket() {
 	return true;
 }
 
-bool SocketClient::connectToServer() {
+bool SocketClient::connectToServer(const std::string& host,unsigned short port) {
 	serverAddress.sin_family = AF_INET;
-	serverAddress.sin_port = htons(9001);
+	serverAddress.sin_port = htons(port);
 
-	inet_pton(AF_INET, "127.0.0.1", &serverAddress.sin_addr);
+	inet_pton(AF_INET, host.c_str(), &serverAddress.sin_addr);
 
-	std::cout << " Connecting to server...\n";
+	std::cout << "Connecting to " << host << ":" << port << "...\n";
 	if (connect(clientSocket, (sockaddr*)&serverAddress, sizeof(serverAddress)) == SOCKET_ERROR){
 		std::cout << "Connection to server failed with error: " << WSAGetLastError() << std::endl;
 		return false;
@@ -50,24 +50,24 @@ bool SocketClient::sendData(const char* message) {
 	return true;
 }
 
-bool SocketClient::receiveData() {
+std::string SocketClient::receiveData() {
 	char buffer[1024] = { 0 };
 
 	int bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
 
 	if (bytesReceived == SOCKET_ERROR) {
 		std::cout << "Receive Failed\n";
-		return false;
+		return "";;
 	}
 
 	if (bytesReceived == 0) {
 		std::cout << "Server Disconnected";
-		return false;
+		return "";;
 	}
 
 	std::cout << "Server says:" << buffer << "\n";
 
-	return true;
+	return std::string(buffer, bytesReceived);
 }
 
 void SocketClient::cleanup() {

@@ -21,6 +21,7 @@ private:
 	sockaddr_in serverAddress;
 	// a port
 	unsigned short port;
+	// a name for the server	
 	std::string serverName;
 
 public:

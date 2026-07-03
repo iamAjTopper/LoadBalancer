@@ -3,6 +3,7 @@
 #include<winsock2.h>
 #include<ws2tcpip.h>
 #include<iostream>
+#include<string>
 
 #pragma comment(lib, "Ws2_32.lib")
 
@@ -16,10 +17,10 @@ public:
 
 	bool intialize();
 	bool createSocket();
-	bool connectToServer();
+	bool connectToServer(const std::string& host, unsigned short port);
 
 	bool sendData(const char* message);
-	bool receiveData();
+	std::string receiveData();
 
 	void cleanup();
 };

@@ -63,21 +63,21 @@ bool SocketServer::acceptClient() {
 	return true;
 }
 
-bool SocketServer::receiveData() {
+std::string SocketServer::receiveData() {
 	char buffer[1024] = { 0 };
 
 	int bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
 	if (bytesReceived == SOCKET_ERROR) {
 		std::cout << "Receive Failed\n";
-		return false;
+		return "";;
 	}
 
 	if (bytesReceived == 0) {
 		std::cout << " Client disconnected\n";
-		return false;
+		return "";;
 	}
 	std::cout << "Received Data: " << buffer << "\n";
-	return true;
+	return std::string(buffer, bytesReceived);
 }
 
 bool SocketServer::sendData(const char* message) {
