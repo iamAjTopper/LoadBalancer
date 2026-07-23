@@ -38,8 +38,6 @@ int main()
             continue;
         std::cout << " Client says: " << request << "\n";
 
-		 Server& backend = lb.getLeastConnectionBackend();
-		 backend.incrementActiveConnections();
 
 		std::cout << "Forwarding request to backend server: " << backend.getHost() << ":" << backend.getPort() << "\n";
 

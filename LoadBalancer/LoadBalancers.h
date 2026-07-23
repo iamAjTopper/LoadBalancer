@@ -13,7 +13,4 @@ public:
 
 	void listBackend() const;
 
-	Server& getNextBackend();
-
-	Server& getLeastConnectionBackend();
 };
