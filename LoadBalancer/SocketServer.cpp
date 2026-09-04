@@ -1,9 +1,12 @@
 #include"SocketServer.h"
 
 
-SocketServer::SocketServer() {
+SocketServer::SocketServer()
+{
 	serverSocket = INVALID_SOCKET;
 	clientSocket = INVALID_SOCKET;
+
+	memset(&serverAddress, 0, sizeof(serverAddress));
 }
 
 bool SocketServer::intialize() {
@@ -16,13 +19,38 @@ bool SocketServer::intialize() {
 	return true;
 }
 
-bool SocketServer::createSocket() {
+bool SocketServer::createSocket()
+{
 	serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-	if (serverSocket == INVALID_SOCKET) {
-		std::cout << "Faield to crteate socket\n";
+
+	if (serverSocket == INVALID_SOCKET)
+	{
+		std::cout << "Failed to create socket\n";
 		return false;
 	}
-	std::cout << "Socket created successfully\n";
+
+	// Allow the server to reuse the local address/port
+	// when Windows permits it
+	BOOL reuse = TRUE;
+
+	if (setsockopt(
+		serverSocket,
+		SOL_SOCKET,
+		SO_REUSEADDR,
+		(const char*)&reuse,
+		sizeof(reuse)) == SOCKET_ERROR)
+	{
+		std::cout << "setsockopt failed. Error Code: "
+			<< WSAGetLastError()
+			<< "\n";
+
+		closesocket(serverSocket);
+		serverSocket = INVALID_SOCKET;
+
+		return false;
+	}
+
+	std::cout << "🔥 I AM RUNNING THE NEW SOCKETSERVER CODE 🔥\n";
 	return true;
 }
 
@@ -34,8 +62,12 @@ bool SocketServer::bindSocket() {
 		std::cout << "Invalid IP Address\n";
 		return false;
 	}
-	if (bind(serverSocket, (sockaddr*)&serverAddress, sizeof(serverAddress)) == SOCKET_ERROR) {
-		std::cout << "Bind Failed\n";
+	if (bind(serverSocket, (sockaddr*)&serverAddress, sizeof(serverAddress)) == SOCKET_ERROR)
+	{
+		std::cout << "Bind Failed. Error Code: "
+			<< WSAGetLastError()
+			<< "\n";
+
 		return false;
 	}
 	std::cout << "Socket Bound Successfullly\n";

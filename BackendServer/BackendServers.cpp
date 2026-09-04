@@ -37,8 +37,15 @@ bool BackendServer::bindSocket() {
 		std::cout << "Invalid IP Address\n";
 		return false;
 	}
-	if (bind(serverSocket, (sockaddr*)&serverAddress, sizeof(serverAddress)) == SOCKET_ERROR) {
-		std::cout << "Bind Failed\n";
+	if (bind(
+		serverSocket,
+		(sockaddr*)&serverAddress,
+		sizeof(serverAddress)) == SOCKET_ERROR)
+	{
+		std::cout << "Bind Failed. Error: "
+			<< WSAGetLastError()
+			<< "\n";
+
 		return false;
 	}
 	std::cout << "Socket Bound Successfullly\n";
